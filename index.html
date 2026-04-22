@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación Renata Mailen - 3 Años</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Quicksand:wght@300;500&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/scrollreveal"></script>
+    
+    <style>
+        :root {
+            --azul-frozen: #e0f2fe;
+            --azul-fuerte: #00a8e8;
+            --rosa-piscina: #ec4899;
+            --plata: #C0C0C0;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--azul-frozen);
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Estilo de la Carta Inicial */
+        .sobre-container {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(224, 242, 254, 0.8), rgba(224, 242, 254, 0.8)), 
+                        url('https://images.unsplash.com/photo-1547756536-cbf3673ff2d4?q=80&w=1000&auto=format&fit=crop'); /* Fondo tipo Elsa */
+            background-size: cover;
+        }
+
+        .sobre {
+            width: 300px;
+            height: 200px;
+            background: #fff;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transition: 1s;
+            border-radius: 5px;
+        }
+
+        .sobre::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 100px solid var(--azul-fuerte);
+            transition: 1s;
+            z-index: 2;
+        }
+
+        .sobre.abierto {
+            transform: translateY(100px);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .contenido-invitacion {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Música */
+        .musica-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        /* Tipografía Renata */
+        .nombre-protagonista {
+            font-family: 'Cinzel+Decorative', cursive;
+            font-size: 3.5rem;
+            color: #1e3a8a;
+            margin: 50px 0;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.8);
+        }
+
+        /* Galería de 6 fotos (Lista) */
+        .galeria-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+
+        .galeria-lista img {
+            width: 90%;
+            max-width: 400px;
+            border-radius: 15px;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Texto Descriptivo */
+        .texto-magico {
+            padding: 30px;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #1e40af;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Cuenta Regresiva */
+        #cuenta-regresiva {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .tiempo-box {
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            min-width: 60px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .tiempo-box span {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--azul-fuerte);
+        }
+
+        /* Frase Piscina */
+        .frase-piscina {
+            color: var(--rosa-piscina);
+            font-weight: bold;
+            font-size: 1.4rem;
+            margin: 40px 0;
+            font-family: 'Mountains of Christmas', cursive;
+        }
+
+        /* Frase Final Magia */
+        .frase-final {
+            font-style: italic;
+            margin: 50px 0;
+            font-size: 1.3rem;
+            color: #6366f1;
+        }
+
+        /* Galería de 3 fotos */
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            padding: 20px;
+        }
+
+        .galeria-grid img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        /* Botón WhatsApp Plata */
+        .btn-confirmar {
+            background: linear-gradient(145deg, #e6e6e6, #ffffff);
+            color: #4b5563;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border: 1px solid var(--plata);
+            box-shadow: 3px 3px 10px rgba(0,0,0,0.1);
+            display: inline-block;
+            margin-bottom: 50px;
+            transition: 0.3s;
+        }
+
+        .btn-confirmar:hover {
+            background: var(--plata);
+            color: white;
+        }
+
+        .mapa-link {
+            color: var(--azul-fuerte);
+            text-decoration: none;
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="musicaFondo" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="sobre-container" id="container-inicial">
+        <div class="sobre" id="sobre" onclick="abrirInvitacion()">
+            <div style="position: absolute; bottom: 10px; width: 100%; text-align: center; font-weight: bold; color: #1e40af;">
+                Toca para abrir ✨
+            </div>
+        </div>
+    </div>
+
+    <div class="contenido-invitacion" id="contenido">
+        
+        <h1 class="nombre-protagonista">Renata Mailen</h1>
+
+        <div class="galeria-lista">
+            <img src="foto1.jpg" alt="Renata 1">
+            <img src="foto2.jpg" alt="Renata 2">
+            <img src="foto3.jpg" alt="Renata 3">
+            <img src="foto4.jpg" alt="Renata 4">
+            <img src="foto5.jpg" alt="Renata 5">
+            <img src="foto6.jpg" alt="Renata 6">
+        </div>
+
+        <div class="texto-magico">
+            “Desde que llegó, nuestra Princesa Renata nos llena de amor y magia, ¡como las hermanas de Arendelle! Ahora que cumple tres años y ya canta sus canciones favoritas de Frozen, te esperamos para celebrar su cumpleaños en un mundo de fantasía helada que hemos preparado con mucho cariño."
+        </div>
+
+        <div class="detalles" style="margin: 40px 0;">
+            <h2>Sábado 9 de MAYO</h2>
+            <h3>11:30 am</h3>
+            <div id="cuenta-regresiva"></div>
+            <p><strong>LUGAR:</strong> LA QUINTA PROVIDENCIA</p>
+            <a href="https://maps.app.goo.gl/9R6P1XG6wW6jU6jB8" target="_blank" class="mapa-link">📍 Ver ubicación en Google Maps</a>
+        </div>
+
+        <p class="frase-piscina">¡Habrá piscina, así que trae tu traje de baño!</p>
+
+        <p class="frase-final">“Será un día inolvidable y nos encantaría compartirlo contigo. ¡Te esperamos!”</p>
+
+        <div class="galeria-grid">
+            <img src="foto7.jpg" alt="Renata 7">
+            <img src="foto8.jpg" alt="Renata 8">
+            <img src="foto9.jpg" alt="Renata 9">
+        </div>
+
+        <br>
+        <a href="https://wa.me/529672727381?text=Hola!%20Confirmo%20mi%20asistencia%20al%20cumpleaños%20de%20Renata" class="btn-confirmar">Confirmar por WhatsApp</a>
+        
+        <div style="padding-bottom: 50px; color: #94a3b8;">❄️ Hecho con amor para nuestra princesa ❄️</div>
+    </div>
+
+    <script>
+        function abrirInvitacion() {
+            document.getElementById('sobre').classList.add('abierto');
+            document.getElementById('musicaFondo').play();
+            setTimeout(() => {
+                document.getElementById('container-inicial').style.display = 'none';
+                document.getElementById('contenido').style.display = 'block';
+                iniciarScrollReveal();
+            }, 1000);
+        }
+
+        function iniciarScrollReveal() {
+            ScrollReveal().reveal('.nombre-protagonista', { delay: 200, origin: 'top', distance: '50px' });
+            ScrollReveal().reveal('.galeria-lista img', { interval: 200, origin: 'left', distance: '100px' });
+            ScrollReveal().reveal('.frase-final', { delay: 300, scale: 0.8, duration: 2000 });
+        }
+
+        // Cuenta Regresiva (Mayo 9, 2026)
+        const fechaFiesta = new Date("May 9, 2026 11:30:00").getTime();
+        setInterval(function() {
+            const ahora = new Date().getTime();
+            const distancia = fechaFiesta - ahora;
+            const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+            
+            document.getElementById("cuenta-regresiva").innerHTML = `
+                <div class="tiempo-box"><span>${dias}</span>días</div>
+                <div class="tiempo-box"><span>${horas}</span>hs</div>
+                <div class="tiempo-box"><span>${minutos}</span>min</div>
+            `;
+        }, 1000);
+    </script>
+</body>
+</html>
